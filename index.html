@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKASH MARRIAGE HALL | Luxury Wedding Venue</title>
+    <meta name="description" content="Experience the grandest weddings at AKASH MARRIAGE HALL. Premium venue for your special day. Book now for your celebrations.">
+    <!-- Google Fonts: Playfair Display for Serifs, Outfit for Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Social Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Premium Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-text">AKASH <br>MARRIAGE HALL</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-item">Home</a></li>
+                <li><a href="#gallery" class="nav-item">Gallery</a></li>
+                <li><a href="#bookings" class="nav-item">Bookings</a></li>
+                <li><a href="#contact" class="nav-item">Contact</a></li>
+                <li id="auth-btn-container">
+                    <button class="nav-btn" onclick="openAuthModal()">Sign In</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Sections Wrapper -->
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="hero section">
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+                <h1 class="hero-title reveal">Celebrate Your <span class="gold">Golden Moments</span></h1>
+                <p class="hero-subtitle reveal">The most luxurious and spacious marriage hall in the heart of the Shyampur.</p>
+                <div class="hero-btns reveal">
+                    <a href="#bookings" class="btn primary-btn">Book Your Event</a>
+                    <a href="#gallery" class="btn secondary-btn">View Gallery</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="gallery-section section">
+            <div class="container">
+                <h2 class="section-title">Visual Excellence</h2>
+                <p class="section-subtitle">A glimpse into our luxurious arrangements.</p>
+                
+                <div class="gallery-grid">
+                    <!-- Placeholders for user's images -->
+                    <div class="gallery-item">
+                        <div class="placeholder">Hall Entrance</div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="placeholder">Main Stage</div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="placeholder">Dining Hall</div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="placeholder">Outdoor Decor</div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="placeholder">Lighting Setup</div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="placeholder">Luxury Suite</div>
+                    </div>
+                </div>
+
+                <div class="gallery-more-container reveal">
+                    <button class="btn secondary-btn gold-border" onclick="alert('More images coming soon from Shyampur\'s finest hall!')">See More Pictures</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Section -->
+        <section id="bookings" class="booking-section section">
+            <div class="container">
+                <h2 class="section-title">Reserve Your Date</h2>
+                <p class="section-subtitle">Secure your special day with our online booking system.</p>
+                
+                <div id="booking-container">
+                    <!-- Auth Guard logic will be handled in JS -->
+                    <div id="booking-guard" class="booking-card glass">
+                        <div class="guard-msg">
+                            <h3>Ready to make a booking?</h3>
+                            <p>For further booking details and reservations, please sign in to your account.</p>
+                            <button class="btn primary-btn" onclick="openAuthModal()">Sign In to Book</button>
+                        </div>
+                    </div>
+
+                    <div id="booking-form-area" class="booking-card glass hidden">
+                        <form id="booking-form">
+                            <div class="input-grid">
+                                <div class="form-group">
+                                    <label>Event Date</label>
+                                    <input type="date" required id="event-date">
+                                </div>
+                                <div class="form-group">
+                                    <label>Estimated Guests</label>
+                                    <input type="number" placeholder="e.g., 500" required id="event-guests">
+                                </div>
+                                <div class="form-group">
+                                    <label>Event Type</label>
+                                    <select required id="event-type">
+                                        <option value="wedding">Wedding Ceremony</option>
+                                        <option value="reception">Reception</option>
+                                        <option value="engagement">Engagement</option>
+                                        <option value="other">Other Event</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Preferred Time Slot</label>
+                                    <select required id="event-slot">
+                                        <option value="morning">Morning (9 AM - 2 PM)</option>
+                                        <option value="evening">Evening (5 PM - 11 PM)</option>
+                                        <option value="full_day">Full Day</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn primary-btn full-btn">Submit Booking Request</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section section">
+            <div class="container contact-grid">
+                <div class="contact-info">
+                    <h2 class="section-title left-aligned">Get In Touch</h2>
+                    <p>Find us or reach out for personalized inquiries.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-card glass">
+                            <span class="icon"><i class="fas fa-location-dot"></i></span>
+                            <div class="details">
+                                <h4>Location</h4>
+                                <p>Gujarpur, Shyampur, Howrah, PIN-711314</p>
+                            </div>
+                        </div>
+                        <div class="contact-card glass">
+                            <span class="icon"><i class="fas fa-phone"></i></span>
+                            <div class="details">
+                                <h4>Phone</h4>
+                                <p>+91 98325 41617</p>
+                            </div>
+                        </div>
+                        <div class="contact-card glass">
+                            <span class="icon"><i class="fas fa-envelope"></i></span>
+                            <div class="details">
+                                <h4>Email</h4>
+                                <p>akash2005.mondl@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="https://share.google/vXgZYexC4YU0dvixN" target="_blank" class="map-placeholder glass">
+                    <div class="map-icon"><i class="fas fa-map-marked-alt fa-3x" style="color: var(--gold); margin-bottom: 1rem;"></i></div>
+                    <div class="map-text">View Location on Google Maps</div>
+                    <div class="map-sub">Gujarpur, Shyampur, Howrah</div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-logo">AKASH MARRIAGE HALL</div>
+            <div class="footer-copy">© 2026 AKASH MARRIAGE HALL. All rights reserved.</div>
+            <div class="footer-socials">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+                <a href="https://wa.me/919832541617" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-btn" onclick="closeAuthModal()">&times;</span>
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="login-tab-btn" onclick="toggleAuthTab('login')">Login</button>
+                <button class="auth-tab" id="signup-tab-btn" onclick="toggleAuthTab('signup')">Sign Up</button>
+            </div>
+
+            <div id="login-form">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="Enter your email" required id="login-email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter your password" required id="login-password">
+                </div>
+                <button class="btn primary-btn full-btn" onclick="handleLogin()">Sign In</button>
+            </div>
+
+            <div id="signup-form" class="hidden">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your name" required id="signup-name">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="Enter your email" required id="signup-email">
+                </div>
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" placeholder="Create a password" required id="signup-password">
+                </div>
+                <button class="btn primary-btn full-btn" onclick="handleSignup()">Create Account</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
